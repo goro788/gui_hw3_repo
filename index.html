@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Multiplication Table </title>
+<link rel="stylesheet" href="/css/style.css">
+
+</head>
+<body>
+  <main class="container">
+    <h1>Multiplication Table </h1>
+    <form id="table-form" novalidate>
+      <fieldset>
+        <legend>Enter axis ranges (−50 to 50)</legend>
+        <div class="grid">
+          <label for="hStart">Horizontal row start</label>
+          <input id="hStart" name="hStart" type="number" step="1" min="-50" max="50" required value="1" aria-describedby="errors" />
+          <label for="hEnd">Horizontal row end</label>
+          <input id="hEnd" name="hEnd" type="number" step="1" min="-50" max="50" required value="5" aria-describedby="errors" />
+          <label for="vStart">Vertical row start</label>
+          <input id="vStart" name="vStart" type="number" step="1" min="-50" max="50" required value="5" aria-describedby="errors" />
+          <label for="vEnd">Vertical row end</label>
+          <input id="vEnd" name="vEnd" type="number" step="1" min="-50" max="50" required value="8" aria-describedby="errors" />
+        </div>
+        <div class="actions">
+          <button id="generate" type="submit">Generate Table</button>
+          <button id="clear" type="button">Clear</button>
+        </div>
+      </fieldset>
+      <div id="errors" class="errors" role="alert" aria-live="polite"></div>
+    </form>
+
+    <section class="table-wrap">
+      <div id="tableContainer" class="table-container" aria-live="polite"></div>
+    </section>
+  </main>
+
+</body>
+</html>
+
+<script src="/scripts/script.js"></script>

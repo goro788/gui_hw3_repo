@@ -1,0 +1,180 @@
+:root {
+  --bg: #153351;
+  --card: #fff;
+  --ink: #1f2937;
+  --accent: #2563eb;
+  --muted: #6b7280;
+  --gridA: #f8fafc;
+  --gridB: #eef2ff;
+  --headBg: #e2e8f0;
+  --error: #b91c1c;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.container {
+  max-width: 1100px;
+  margin: 40px auto;
+  padding: 24px;
+  background: var(--card);
+  border-radius: 16px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+}
+
+h1 {
+  margin: 0 0 16px;
+  font-weight: 800;
+}
+
+fieldset {
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 16px;
+  margin: 12px 0 0;
+}
+
+legend {
+  padding: 0 8px;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 16px;
+  margin-top: 8px;
+}
+
+label {
+  font-size: 0.95rem;
+  color: #374151;
+}
+
+input[type="number"] {
+  padding: 10px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 10px;
+  font-size: 1rem;
+}
+
+input[type="number"]:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.15);
+}
+
+.actions {
+  margin-top: 10px;
+  display: flex;
+  gap: 10px;
+}
+
+button {
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+
+
+#clear {
+  background: #f3f4f6;
+  color: #111827;
+}
+
+.errors {
+  margin-top: 10px;
+  color: var(--error);
+  font-weight: 600;
+  min-height: 1.25em;
+}
+
+.table-wrap {
+  margin-top: 18px;
+}
+
+.table-container {
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  overflow: auto;
+  max-height: 70vh;
+  position: relative;
+}
+
+table {
+  border-collapse: separate;
+  border-spacing: 0;
+  width: max-content;
+  min-width: 100%;
+  font-variant-numeric: tabular-nums;
+}
+
+th,
+td {
+  padding: 8px 12px;
+  border-right: 1px solid #e5e7eb;
+  border-bottom: 1px solid #e5e7eb;
+  background: #fff;
+  white-space: nowrap;
+}
+
+tbody tr:nth-child(odd) td {
+  background: var(--gridA);
+}
+
+tbody tr:nth-child(even) td {
+  background: var(--gridB);
+}
+
+thead th,
+tbody th {
+  position: sticky;
+  background-clip: padding-box;
+}
+
+thead th {
+  top: 0;
+  background: var(--headBg);
+  z-index: 5;
+  text-align: center;
+  font-weight: 700;
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.05);
+}
+
+tbody th {
+  left: 0;
+  z-index: 4;
+  background: var(--headBg);
+  text-align: right;
+  font-weight: 700;
+  box-shadow: 2px 0 0 rgba(0, 0, 0, 0.05);
+}
+
+thead th.corner {
+  top: 0;
+  left: 0;
+  z-index: 6;
+}
+
+@media (max-width: 600px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
